@@ -75,9 +75,16 @@ $('openLanguage').onclick=()=>{
 };
 let config={}, page='home', docText='', docName='Example service agreement', jurisdiction='England and Wales', result=null, filter='All', messages=[], model=false, hasReview=false;
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',4200)}
-async function api(path,data){
- const r=await fetch('/api/'+path,{method:data===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
- const o=await r.json();if(!r.ok)throw Error(o.error||'Request failed');return o;
+async function api(path,data,timeoutMs=45000){
+ const ctrl=new AbortController();
+ const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
+ try{
+  const r=await fetch('/api/'+path,{method:data===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),signal:ctrl.signal});
+  const o=await r.json();if(!r.ok)throw Error(o.error||'Request failed');return o;
+ }catch(e){
+  if(e.name==='AbortError')throw Error('The request timed out. Please try again.');
+  throw e;
+ }finally{clearTimeout(timer)}
 }
 const multilingualTerms={
  'cash':['नकद','నగదు','ரொக்கம்','نقد'], 'pay':['वेतन','జీతం','ஊதியம்','راتب'],
@@ -101,7 +108,7 @@ function matchingStory(text){
 function head(k,title,sub,action=''){return '<div class="page-head"><div><div class="eyebrow">'+k+'</div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+action+'</div>'}
 function modelOption(){return '<label class="check"><input id="modelOpt" type="checkbox" '+(model?'checked ':'')+(!config.modelAvailable?'disabled':'')+'> Use Gemini '+(config.modelAvailable?'· sends submitted content to Google':'· API key not configured')+'</label>'}
 function bindModel(){if($('modelOpt'))$('modelOpt').onchange=e=>{model=e.target.checked}}
-function go(p){if('speechSynthesis' in window)window.speechSynthesis.cancel();storySpeechId='';page=p;$('crumb').textContent=names[p];document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));render()}
+function go(p){if('speechSynthesis' in window)window.speechSynthesis.cancel();storySpeechId='';page=p;$('crumb').textContent=names[p];document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));render();window.scrollTo(0,0)}
 document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>go(n.dataset.page));
 function render(){document.body.dataset.page=page;({home:storyPage,review:reviewPage,chat:chatPage,draft:draftPage,compare:comparePage,library:libraryPage,laws:lawsPage,judgments:judgmentsPage,voice:voicePage}[page])();translateUI()}
 function openUpload(){
@@ -171,10 +178,10 @@ function storyPage(){
  '<div class="home-cards">'+[['file','Check a contract','Understand clauses and possible risks.','review'],['chat','Ask a question','Explore legal questions in plain language.','chat'],['pen','Create a document','Prepare a working draft.','draft']].map(([i,t,d,p])=>'<article class="panel home-card"><div class="home-icon">'+icon(i)+'</div><h2>'+t+'</h2><p>'+d+'</p><button class="card-action" data-tool="'+p+'">Open tool <span>→</span></button></article>').join('')+'</div>';
  const paintThread=()=>{
      $('storyThread').innerHTML='<div class="story-bubble guide"><strong>Lexora</strong><br>Hi. What happened, and what would you like help understanding?<br><button class="secondary mini story-listen" data-listen="intro">Listen</button></div>'+
-     storyMessages.map((m,i)=>'<div class="story-bubble '+(m.user?'person':'guide')+'"><strong>'+(m.user?'You':'Lexora')+'</strong><br><span class="story-copy">'+esc(m.text)+'</span>'+(!m.user?'<br><button class="secondary mini story-listen" data-listen="'+i+'">Listen</button>':'')+'</div>').join('');
+     storyMessages.map((m,i)=>m.typing?'<div class="story-bubble guide typing"><strong>Lexora</strong><br><span class="typing-dots">Thinking</span></div>':'<div class="story-bubble '+(m.user?'person':'guide')+'"><strong>'+(m.user?'You':'Lexora')+'</strong><br><span class="story-copy">'+esc(m.text)+'</span>'+(!m.user?'<br><button class="secondary mini story-listen" data-listen="'+i+'">Listen</button>':'')+'</div>').join('');
      $('storyThread').onclick=e=>{const b=e.target.closest('[data-listen]');if(!b)return;const i=b.dataset.listen;readStoryAloud(i==='intro'?'Hi. What happened, and what would you like help understanding?':storyMessages[Number(i)].text,'reply-'+i)};
      const last=storyMessages[storyMessages.length-1];
-     if(last&&!last.user&&last!==storyLastSpoken){storyLastSpoken=last;if(storyAutoRead)readStoryAloud(last.text,'auto')}
+     if(last&&!last.user&&!last.typing&&last!==storyLastSpoken){storyLastSpoken=last;if(storyAutoRead)readStoryAloud(last.text,'auto')}
    $('storyThread').scrollTop=$('storyThread').scrollHeight;
    translateUI();
  };
@@ -236,6 +243,8 @@ function storyPage(){
      paint();paintThread();
      if(model&&config.modelAvailable){
        b.textContent='Thinking…';
+       const typing={typing:true,text:'Thinking…'};
+       storyMessages.push(typing);paintThread();
        try{
          storyResult=await api('story',{
            story:message||matchingStory(storyText),
@@ -244,11 +253,13 @@ function storyPage(){
            history:priorHistory,
            language:languages[uiLanguage]?.[1]||'English'
          });
+         const idx=storyMessages.indexOf(typing);if(idx>=0)storyMessages.splice(idx,1);
          if(storyResult.reply){
            storyMessages.push({text:storyResult.reply});
            paintThread();paint();return;
          }
        }catch(e){
+         const idx=storyMessages.indexOf(typing);if(idx>=0)storyMessages.splice(idx,1);
          $('storyError').textContent='Gemini was unavailable ('+e.message+'). Showing local guidance instead.';
          $('storyError').classList.remove('hidden');
        }
@@ -449,13 +460,17 @@ function chatPage(){
  };
  const addVersion=async(q,turn)=>{
    const b=$('sendChat');const prev=b.innerHTML;b.disabled=true;b.textContent='Thinking…';$('chatError').classList.add('hidden');
+   const pending=document.createElement('div');
+   pending.className='chat-turn pending-turn';
+   pending.innerHTML='<div class="bubble user">'+esc(q)+'</div><div class="bubble typing"><span class="typing-dots">Thinking</span></div>';
+   if($('messages')){$('messages').appendChild(pending);$('messages').scrollTop=$('messages').scrollHeight}
    try{
      const r=await request(q,turn);
      const version={question:q,answer:r.answer,sources:r.sources||[],mode:r.mode};
      if(turn){turn.versions.push(version);turn.index=turn.versions.length-1}
      else chatTurns.push({versions:[version],index:0});
      $('question').value='';paintMessages();
-   }catch(e){$('chatError').textContent=e.message;$('chatError').classList.remove('hidden')}
+   }catch(e){pending.remove();$('chatError').textContent=e.message;$('chatError').classList.remove('hidden')}
    finally{b.disabled=false;b.innerHTML=prev}
  };
  $('sendChat').onclick=()=>{const q=$('question').value.trim();if(q)addVersion(q)};
@@ -610,5 +625,23 @@ function voicePage(){
  $('transcribe').onclick=async()=>{const f=$('audioFile').files[0];if(!f)return toast('Choose an audio file.');if(!model)return toast('Enable Gemini to send audio for transcription.');if(f.size>12*1024*1024)return toast('Maximum file size is 12 MB.');try{const r=await api('transcribe',{data:await fileData(f),mime:f.type||'audio/wav',useModel:true});$('transcript').value=r.text}catch(e){toast(e.message)}};
  $('voiceChat').onclick=()=>{const t=$('transcript').value;go('chat');$('question').value=t};
 }
-(async()=>{try{config=await api('config');model=Boolean(config.modelAvailable);$('fileModelLabel').classList.toggle('hidden',!config.modelAvailable);go('home')}catch(e){$('content').textContent='Unable to load workspace: '+e.message}})();
+go('home');
+(async()=>{
+ try{
+  config=await api('config',undefined,15000);
+  model=Boolean(config.modelAvailable);
+  $('fileModelLabel').classList.toggle('hidden',!config.modelAvailable);
+  if($('modelOpt')){
+   $('modelOpt').disabled=!config.modelAvailable;
+   $('modelOpt').checked=model;
+   const lbl=$('modelOpt').parentElement;
+   if(lbl)lbl.innerHTML='<input id="modelOpt" type="checkbox" '+(model?'checked ':'')+(!config.modelAvailable?'disabled':'')+'> Use Gemini '+(config.modelAvailable?'· sends submitted content to Google':'· API key not configured');
+   bindModel();
+  }
+  const note=document.querySelector('.story-form > p.muted');
+  if(note)note.textContent='Avoid names and sensitive identifiers. Uses '+(model?'Gemini AI':'local topic matching')+'.';
+ }catch(e){
+  toast('Loaded offline mode. Server connection unavailable.');
+ }
+})();
 }

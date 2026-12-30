@@ -28,7 +28,7 @@ def _load_env_file():
 
 _load_env_file()
 
-DEFAULT_GEMINI_MODEL = "gemini-helium"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 SAMPLE = """SERVICE AGREEMENT
 1. Parties. This agreement is between Northstar Studio and Meridian Retail.
 2. Services. Northstar Studio will deliver a brand identity package within 30 days of the effective date.
@@ -336,11 +336,16 @@ def library_search(query):
         if score: ranked.append((score,ref))
     return [ref for _,ref in sorted(ranked,key=lambda x:-x[0])]
 
-def gemini(prompt, inline=None, *, api_key=None, model=None):
+_gemini_clients = {}
+_gemini_lock = threading.Lock()
+
+def gemini(prompt, inline=None, *, api_key=None, model=None, thinking_level=None):
     key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise ValueError("Set GEMINI_API_KEY in .env or the server environment to use Gemini.")
     model = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    if thinking_level is None:
+        thinking_level = "minimal" if ("flash-lite" in model or "3.6-flash" in model) else "low"
     try:
         from google import genai
     except ImportError:
@@ -361,13 +366,16 @@ def gemini(prompt, inline=None, *, api_key=None, model=None):
         ]
     else:
         content = prompt
-    client = genai.Client(api_key=key)
+    with _gemini_lock:
+        client = _gemini_clients.get(key)
+        if client is None:
+            client = genai.Client(api_key=key)
+            _gemini_clients[key] = client
     try:
-        interaction = client.interactions.create(
-            model=model,
-            input=content,
-            store=False,
-        )
+        kwargs = {"model": model, "input": content, "store": False}
+        if thinking_level:
+            kwargs["generation_config"] = {"thinking_level": thinking_level}
+        interaction = client.interactions.create(**kwargs)
     except Exception as exc:
         code = getattr(exc, "status_code", None) or getattr(exc, "code", None)
         hints = {
@@ -455,6 +463,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
     def do_GET(self):
         self.path=urllib.parse.urlsplit(self.path).path
+        if self.path=="/favicon.ico":
+            return self.send(204,b"","image/x-icon")
         if self.path=="/api/config":
             return self.send(200,dict(sample=SAMPLE,modelAvailable=bool(os.environ.get("GEMINI_API_KEY")),sources=SOURCES))
         files={"/":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","text/javascript; charset=utf-8"),"/style.css":("style.css","text/css; charset=utf-8"),"/justice-scene.svg":("justice-scene.svg","image/svg+xml")}
