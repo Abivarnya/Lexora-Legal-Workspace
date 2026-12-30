@@ -344,3 +344,25 @@ body[data-page="home"] .top .crumb,
 body[data-page="home"] .top .crumb b,
 body[data-page="home"] .top .crumb span{color:#fff1d5}
 body[data-page="home"] .top .secondary{background:rgba(35,45,36,.82);color:#fff1d5;border-color:#8c7850}
+
+/* Unified sidebar colors */
+.sidebar .nav[data-page]{
+  background:#244b40;color:#e5f1e8;border:1px solid #365e50;box-shadow:none
+}
+.sidebar .nav[data-page]:hover{
+  background:#315e4d;color:#fff
+}
+.sidebar .nav[data-page].active{
+  background:#386b53;color:#fff;box-shadow:inset 3px 0 #c4eaa4
+}
+/* Flat navigation */
+.sidebar .nav[data-page],
+.sidebar .nav[data-page]:hover,
+.sidebar .nav[data-page].active{
+  background:transparent;border:0;border-radius:0;box-shadow:none
+}
+.sidebar .nav[data-page]{color:#c4d8ce}
+.sidebar .nav[data-page]:hover{color:#fff}
+.sidebar .nav[data-page].active{
+  color:#e6f7bf;font-weight:700;box-shadow:inset 3px 0 #c4eaa4
+}
