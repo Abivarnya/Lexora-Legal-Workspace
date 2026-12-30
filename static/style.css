@@ -150,3 +150,197 @@ body{background:var(--paper);font-family:"Segoe UI",Arial,sans-serif}
 .google-letter{font:bold 20px Arial,sans-serif;color:#4285f4}
 .login-divider{border-top:1px solid var(--line);margin:22px 0 0}
 @media(max-width:650px){.top-right{display:flex}.top-right .avatar{display:none}.top-right .secondary{min-height:30px;padding:4px 10px;font-size:12px}}
+.story-intro{position:relative;isolation:isolate;overflow:hidden;max-width:none;min-height:225px;padding:34px 36px;margin-bottom:22px;border-radius:21px;background:#f5d4a1 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDM0MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgo8ZGVmcz4KIDxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmOWU3YjUiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2Y4YzU5YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlhY2JkMSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InN0b25lIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmMGNiIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2U4Yjg3OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2FkNzY1MSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImNvbCI+PHN0b3Agc3RvcC1jb2xvcj0iI2JiODY1YiIvPjxzdG9wIG9mZnNldD0iLjI1IiBzdG9wLWNvbG9yPSIjZjlkYzllIi8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNmZmYwYzYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMThlNjEiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJyb29mIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzNjZiNzMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzQ2NTQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJoaWxsIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3ZjllOGUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MTZmNjgiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZmNGJjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZkODk3IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGcgaWQ9InBpbGxhciI+PHBhdGggZD0iTTAgMGgyOXY4SDB6IiBmaWxsPSIjYTg3MTRkIi8+PHBhdGggZD0iTTMgOGgyM2wtMiAxMDBINXoiIGZpbGw9InVybCgjY29sKSIvPjxwYXRoIGQ9Ik04IDE0djg4bTYtODh2ODhtNi04OHY4OCIgc3Ryb2tlPSIjYWM3OTU0IiBzdHJva2Utb3BhY2l0eT0iLjQyIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0xIDEwOGgyN3Y2SDF6TS0zIDExNGgzNXY2SC0zeiIgZmlsbD0idXJsKCNzdG9uZSkiLz48L2c+CiA8ZyBpZD0idHJlZSI+PHBhdGggZD0iTTAgMHY2MSIgc3Ryb2tlPSIjNjc1OTQxIiBzdHJva2Utd2lkdGg9IjYiLz48Y2lyY2xlIGN4PSItMTIiIGN5PSI4IiByPSIyMSIgZmlsbD0iIzYzOGM2OSIvPjxjaXJjbGUgY3g9IjkiIGN5PSItMiIgcj0iMjUiIGZpbGw9IiM3Mjk5NzUiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjE1IiByPSIxNyIgZmlsbD0iIzU0N2U2MyIvPjxjaXJjbGUgY3g9Ii00IiBjeT0iLTE0IiByPSIxNyIgZmlsbD0iIzg4YTc3NyIvPjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3NreSkiIGQ9Ik0wIDBoMTAwMHYzNDBIMHoiLz4KPGNpcmNsZSBjeD0iNjU1IiBjeT0iNjUiIHI9IjkwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+PGNpcmNsZSBjeD0iNjU1IiBjeT0iNjUiIHI9IjI4IiBmaWxsPSIjZmZlNmEwIi8+CjxnIGZpbGw9IiNmZmYxY2YiIG9wYWNpdHk9Ii41NiI+PHBhdGggZD0iTTQ3MCA1NHExOC0yNCAzOS04IDE4LTIzIDQyIDMgMjItNSAzMSA5SDQ2NXoiLz48cGF0aCBkPSJNODA1IDM1cTE3LTIwIDM0LTcgMTgtMTYgMzQgMyAxNy00IDI5IDloLTEwM3oiLz48L2c+CjxwYXRoIGQ9Ik0wIDIyMHE5MC03NSAxODAtMjIgODAtNzggMTc5LTEyIDc5LTUwIDE2NCA1IDgxLTU5IDE1My0xMyA5Mi03OCAxNjctMTcgOTAtNTQgMTU3LTE2djE5NUgweiIgZmlsbD0iI2ExYjRhMyIvPgo8cGF0aCBkPSJNMCAyNDBxODAtNTIgMTYxLTIyIDk2LTU2IDE3My04IDg2LTUxIDE3Ny0zIDkyLTUzIDE4NC03IDExOC00NyAxOTItNSA2OS0zNyAxMTMtMTR2MTU5SDB6IiBmaWxsPSJ1cmwoI2hpbGwpIi8+CjxwYXRoIGQ9Ik0wIDI4NnExNzAtMzAgMzMyLTYgMTkxLTI3IDM1MC01IDE2NS0zMSAzMTgtMTJ2NzdIMHoiIGZpbGw9IiM1NTdhNjAiLz4KPGcgb3BhY2l0eT0iLjk1Ij48dXNlIGhyZWY9IiN0cmVlIiB4PSI1ODMiIHk9IjIxMyIvPjx1c2UgaHJlZj0iI3RyZWUiIHg9Ijk1MyIgeT0iMTk1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTIgMCkiLz48dXNlIGhyZWY9IiN0cmVlIiB4PSI5ODkiIHk9IjIxMSIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA2IDc3KSI+CiA8cGF0aCBkPSJNLTExIDE3NGgzMzB2OUgtMTF6IiBmaWxsPSIjOTk2NjQ5Ii8+PHBhdGggZD0iTTAgNTZoMzA2djExOEgweiIgZmlsbD0iIzY3NGQzZCIvPgogPHBhdGggZD0iTTEzIDY2aDI3OXYxMDBIMTN6IiBmaWxsPSIjOWM3MDRlIi8+CiA8cGF0aCBkPSJNMTI0IDc4cTAtMTUgMTktMTVoMjVxMTkgMCAxOSAxNXY4OGgtNjN6IiBmaWxsPSIjNTAzZTM2Ii8+CiA8cGF0aCBkPSJNLTE0IDUxIDE1MyAtMjUgMzIxIDUxeiIgZmlsbD0idXJsKCNyb29mKSIvPgogPHBhdGggZD0iTS00IDQ4IDE1MyAtMTcgMzA5IDQ4eiIgZmlsbD0idXJsKCNzdG9uZSkiLz4KIDxwYXRoIGQ9Ik0yMSA0MyAxNTMgLTEwIDI4NSA0M3oiIGZpbGw9IiNkNmEzNmMiIHN0cm9rZT0iI2FkNzk1MSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiA8Y2lyY2xlIGN4PSIxNTMiIGN5PSIyMCIgcj0iMTMiIGZpbGw9IiNmNGQ3OWIiIHN0cm9rZT0iI2FlODA1NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiA8cGF0aCBkPSJNLTEyIDQ5aDMzMHY4SC0xMnoiIGZpbGw9IiNmNmQ0OWMiLz48cGF0aCBkPSJNLTkgNTdoMzI0djlILTl6IiBmaWxsPSJ1cmwoI3N0b25lKSIvPgogPHVzZSBocmVmPSIjcGlsbGFyIiB4PSIxMiIgeT0iNjYiIHRyYW5zZm9ybT0ic2NhbGUoMSAuOSkiLz4KIDx1c2UgaHJlZj0iI3BpbGxhciIgeD0iNjgiIHk9IjY2IiB0cmFuc2Zvcm09InNjYWxlKDEgLjkpIi8+CiA8dXNlIGhyZWY9IiNwaWxsYXIiIHg9IjIxMSIgeT0iNjYiIHRyYW5zZm9ybT0ic2NhbGUoMSAuOSkiLz4KIDx1c2UgaHJlZj0iI3BpbGxhciIgeD0iMjY3IiB5PSI2NiIgdHJhbnNmb3JtPSJzY2FsZSgxIC45KSIvPgogPHBhdGggZD0iTS05IDE3NmgzMjR2N0gtOXpNLTE3IDE4M2gzNDB2N0gtMTd6TS0yNyAxOTBoMzYwdjhILTI3eiIgZmlsbD0idXJsKCNzdG9uZSkiIHN0cm9rZT0iI2E5Nzc1MCIgc3Ryb2tlLXdpZHRoPSIxIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQ4IDIwNykiIHN0cm9rZT0iIzgwNWEzNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KIDxwYXRoIGQ9Ik0wIDB2NzRtLTI1IDBoNTBtLTQyLTY0aDM0TTAgMmwtMzIgMTRNMCAybDMyIDE0IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KIDxwYXRoIGQ9Im0tMzIgMTctMTEgMjdoMjJ6bTY0IDAtMTEgMjdoMjJ6IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KIDxwYXRoIGQ9Ik0tNDYgNDRxMTQgMTQgMjggMHptNjQgMHExNCAxNCAyOCAweiIgZmlsbD0iI2U0YjQ2NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiA8Y2lyY2xlIHI9IjUiIGZpbGw9IiNmNmQ1ODgiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+CjxwYXRoIGQ9Ik0wIDMxOHEyMjAtMjUgNDQ3LTkgMTU2IDkgMzAzLTIgMTI0LTEwIDI1MC0ydjM1SDB6IiBmaWxsPSIjMzY1ZjU1IiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjU4MTc5IiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii43Ij48cGF0aCBkPSJtNTMwIDg2IDctNCA3IDRtMTAtMTMgNi0zIDYgM20yMTUtNyA2LTMgNiAzIi8+PC9nPgo8L3N2Zz4K") center right / cover no-repeat;color:#173530}
+.story-intro:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff0ca 0%,#fff0cbea 35%,#fff0cb55 59%,transparent 75%)}
+.story-intro h1{color:#153c35}.story-intro h1 em{color:#32644a}.story-intro p{color:#29483f;max-width:490px}
+.story-intro .hero-kicker{color:#44643e}
+.home-card:nth-child(1){background:#e2efdd;border-color:#c9dfc3}
+.home-card:nth-child(2){background:#fae9d3;border-color:#efdbbc}
+.home-card:nth-child(3){background:#e4eafa;border-color:#cfd9ed}
+.home-card:nth-child(2) .home-icon{background:#f2d6ad;color:#77512b}
+.home-card:nth-child(3) .home-icon{background:#cddbf4;color:#355a8a}
+.language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.language-choice{border:1px solid var(--line);border-radius:11px;background:#f6f9f2;color:var(--ink);text-align:left;padding:12px}
+.language-choice[aria-pressed=true]{border:2px solid #387451;background:#e1efdc}
+.language-choice strong,.language-choice small{display:block}.language-choice small{color:var(--muted)}
+@media(max-width:650px){.story-intro{padding:22px;min-height:190px;background-position:65% center}.story-intro:before{background:#fff0cbd9}.top-right{gap:4px}}
+
+/* Lady Justice homepage banner */
+.story-intro:before{display:none}.story-intro h1,.story-intro p{color:#fff4d8}.story-intro h1 em,.story-intro .hero-kicker{color:#f5cc79}.story-intro .hero-kicker span{background:#f5cc79}
+@media(max-width:650px){.story-intro{background-size:cover;background-position:center;min-height:190px}.story-intro:before{display:block;background:rgba(31,19,10,.66)}}
+
+/* Full-page Lady Justice background */
+.sidebar{background:rgba(16,44,40,.94)}.top{background:rgba(252,253,250,.94)}
+.story-intro{background:transparent;min-height:200px;padding:30px 8px;color:#fff5dc}.story-intro:before{display:none}.story-intro h1,.story-intro p{color:#fff5dc;text-shadow:0 2px 8px #271509}.story-intro h1 em,.story-intro .hero-kicker{color:#f5cc79}
+.home-section-head h2,.home-section-head .eyebrow{color:#fff0d0;text-shadow:0 1px 5px #28160d}.story-form,.story-result,.case-card{background:rgba(252,253,249,.96)}
+@media(max-width:650px){.story-intro{background:transparent;padding:20px 5px;min-height:160px}.story-intro:before{display:none}}
+
+/* Fit the complete image within the viewport */
+/* Full-width Lady Justice background */
+.story-intro{background:transparent}.story-intro:before{display:none}
+/* Shared ivory and gold typography on the Lady Justice backdrop */
+.content>.page-head h1,.content>.home-section-head h2{color:#fff4d8;text-shadow:0 2px 7px #28170e}
+.content>.page-head .sub,.content>p.muted{color:#f0dfbc;text-shadow:0 1px 5px #28170e}
+.content>.page-head .eyebrow,.content>.home-section-head .eyebrow{color:#f5cc79}
+.panel,.story-form,.story-result,.case-card,dialog{color:#173530}
+.panel h1,.panel h2,.panel h3,dialog h1,dialog h2,dialog h3{color:#173530}
+.sidebar .nav.active{box-shadow:inset 3px 0 #f5cc79}
+.sidebar .nav:hover{color:#fff4d8}
+#storySpeak{border-color:#b99050;color:#68481e}
+#storySpeak:disabled{opacity:.7;cursor:wait}
+/* Dashboard header image only */
+body{width:100%;height:auto;min-height:100vh;background:#24352e}
+:root{--justice-image:url("/justice-scene.svg")}
+main{background:#24352e}
+.top{background:#fcfdfa}.sidebar{height:100vh;min-height:100vh}
+@media(max-width:650px){main{background-size:auto 230px}.sidebar{height:auto;min-height:0}}
+/* Color-coded workspace navigation */
+.sidebar .nav[data-page="chat"]{background:#284b67;color:#e0f2ff;border:1px solid #426b88}
+.sidebar .nav[data-page="draft"]{background:#604264;color:#ffe7fa;border:1px solid #825c85}
+.sidebar .nav[data-page="compare"]{background:#67502b;color:#fff0ca;border:1px solid #8c7140}
+.sidebar .nav[data-page="chat"]:hover,.sidebar .nav[data-page="chat"].active{background:#356b91;color:#fff;box-shadow:inset 3px 0 #8edaff}
+.sidebar .nav[data-page="draft"]:hover,.sidebar .nav[data-page="draft"].active{background:#805580;color:#fff;box-shadow:inset 3px 0 #f6b8ed}
+.sidebar .nav[data-page="compare"]:hover,.sidebar .nav[data-page="compare"].active{background:#86652b;color:#fff;box-shadow:inset 3px 0 #ffda84}
+
+/* Coordinated workspace colors */
+body[data-page="chat"]{--page-deep:#18354d;--page-mid:#315d78;--page-glow:#477fa0;--page-accent:#a9dfff}
+body[data-page="draft"]{--page-deep:#39283f;--page-mid:#604365;--page-glow:#805880;--page-accent:#f2c5ee}
+body[data-page="compare"]{--page-deep:#42331e;--page-mid:#67502b;--page-glow:#866a36;--page-accent:#ffe09b}
+body[data-page="review"]{--page-deep:#193b39;--page-mid:#28605a;--page-glow:#388178;--page-accent:#a4ead6}
+body[data-page="library"]{--page-deep:#252e4b;--page-mid:#424f76;--page-glow:#596d99;--page-accent:#cad8ff}
+body:is([data-page="chat"],[data-page="draft"],[data-page="compare"],[data-page="review"],[data-page="library"]) main{
+  background-color:var(--page-deep);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%0A%20%20%3Cg%20opacity%3D%22.65%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M110%20114%20320%2024%20530%20114H110Zm27%200v15h366v-15M151%20141h338M131%20294h378v14H131zM115%20308h410v14H115zM96%20322h448v15H96z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M166%20147v137m32-137v137m-39-142h46m-46%20142h46M236%20147v137m32-137v137m-39-142h46m-46%20142h46M304%20147v137m32-137v137m-39-142h46m-46%20142h46M372%20147v137m32-137v137m-39-142h46m-46%20142h46M440%20147v137m32-137v137m-39-142h46m-46%20142h46%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22m159%20104%20161-68%20161%2068M300%2086h40m-20-17v34%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A"),radial-gradient(ellipse at 90% 0%,var(--page-glow),transparent 55%),linear-gradient(155deg,var(--page-mid),var(--page-deep) 72%);
+  background-size:min(43vw,510px) auto,cover,cover;
+  background-position:right 18px top 8px,center,center;
+  background-repeat:no-repeat;
+}
+body:is([data-page="chat"],[data-page="draft"],[data-page="compare"],[data-page="review"],[data-page="library"]) .page-head .eyebrow{color:var(--page-accent)}
+body:is([data-page="chat"],[data-page="draft"],[data-page="compare"],[data-page="review"],[data-page="library"]) .page-head h1,
+body:is([data-page="chat"],[data-page="draft"],[data-page="compare"],[data-page="review"],[data-page="library"]) .page-head .sub{color:#fff6e6;text-shadow:0 1px 5px #20202080}
+.sidebar .nav[data-page="home"]{background:#284f40;color:#e4f5d9;border:1px solid #426c54}
+.sidebar .nav[data-page="review"]{background:#28534f;color:#d3f4ea;border:1px solid #40746c}
+.sidebar .nav[data-page="library"]{background:#384566;color:#e1e9ff;border:1px solid #506388}
+.sidebar .nav[data-page="home"]:hover,.sidebar .nav[data-page="home"].active{background:#386b50;color:#fff;box-shadow:inset 3px 0 #c9ef99}
+.sidebar .nav[data-page="review"]:hover,.sidebar .nav[data-page="review"].active{background:#36786c;color:#fff;box-shadow:inset 3px 0 #9be9d4}
+.sidebar .nav[data-page="library"]:hover,.sidebar .nav[data-page="library"].active{background:#50648f;color:#fff;box-shadow:inset 3px 0 #b9cdff}
+@media(max-width:760px){
+  body:is([data-page="chat"],[data-page="draft"],[data-page="compare"],[data-page="review"],[data-page="library"]) main{background-size:180px auto,cover,cover;background-position:right top,center,center}
+}
+
+/* Conversation versions and research collections */
+.chat-turn{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.chat-turn .bubble{margin:0;max-width:90%;overflow-wrap:anywhere}
+.chat-turn .bubble.user{align-self:flex-end}
+.answer-text{white-space:pre-wrap;line-height:1.55}
+.turn-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.mini{min-height:30px;padding:5px 10px;font-size:12px}
+.turn-edit textarea{margin-bottom:8px}
+.chips .selected-chip{background:#374e78;color:#fff;border-color:#374e78}
+body[data-page="library"] .panel+.panel{margin-top:16px}
+body[data-page="chat"] .grid2{margin:14px 0}
+
+/* Legislation and judgment explorers */
+body[data-page="laws"] main{background:radial-gradient(ellipse at right top,#456b60,#203d35 60%,#19332d)}
+body[data-page="judgments"] main{background:radial-gradient(ellipse at right top,#4d6086,#2c3956 60%,#222d45)}
+.sidebar .nav[data-page="laws"]{background:#305647;color:#e2f5db;border:1px solid #486e56}
+.sidebar .nav[data-page="judgments"]{background:#394968;color:#e2eaff;border:1px solid #53698b}
+.sidebar .nav[data-page="laws"].active,.sidebar .nav[data-page="laws"]:hover{background:#41735b;box-shadow:inset 3px 0 #c4ed9c;color:white}
+.sidebar .nav[data-page="judgments"].active,.sidebar .nav[data-page="judgments"]:hover{background:#506992;box-shadow:inset 3px 0 #b9d3ff;color:white}
+.research-panel{margin-bottom:16px}
+.research-filters{margin:14px 0}
+.research-selects{margin:12px 0}
+.research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.research-card{background:#f7faf6;border:1px solid #d2ded4;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+.research-card h3{font:normal 22px/1.2 Georgia,serif;color:#173530;margin:0}
+.research-card p{margin:0;line-height:1.5}
+.research-card>a,.research-actions{margin-top:auto}
+.research-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body:is([data-page="laws"],[data-page="judgments"]) .content>.panel+.panel{margin-top:16px}
+
+/* Lady Justice sits alongside the dashboard introduction */
+body[data-page="home"] main{background:#24352e}
+body[data-page="home"] .story-intro{
+  max-width:none;min-height:290px;box-sizing:border-box;padding:34px 12px;
+  background-image:linear-gradient(90deg,#24352e 0%,#24352e 45%,#24352e00 68%),var(--justice-image);
+  background-size:100% 100%,auto 100%;background-position:center,right center;background-repeat:no-repeat
+}
+body[data-page="home"] .story-intro p{max-width:min(490px,48%)}
+body[data-page="home"] .story-intro h1{max-width:60%}
+.story-audio-toggle{margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.story-listen{margin-top:8px}
+.story-copy{white-space:pre-wrap}
+@media(max-width:760px){
+ body[data-page="home"] .story-intro{min-height:210px;padding:20px 5px;background-size:100% 100%,auto 180px;background-position:center,right top}
+ body[data-page="home"] .story-intro h1{max-width:70%;font-size:clamp(36px,7vw,52px)}
+ body[data-page="home"] .story-intro p{max-width:65%;font-size:15px}
+ body[data-page="home"] .story-intro{background-image:linear-gradient(90deg,#24352e 0%,#24352e 38%,#24352e66 65%,#24352e00 100%),var(--justice-image)}
+}
+
+/* Full dashboard backdrop, below the top bar and beside the sidebar */
+body[data-page="home"] main{position:relative;isolation:isolate;background:#24352e}
+body[data-page="home"] main::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:68px;left:0;right:0;height:calc(100vh - 68px);
+  background-image:linear-gradient(90deg,rgba(30,48,40,.96) 0%,rgba(30,48,40,.85) 32%,rgba(30,48,40,.35) 65%,rgba(30,48,40,.08) 100%),var(--justice-image);
+  background-size:cover; background-position:center, right 30%;background-repeat:no-repeat;
+  mask-image:linear-gradient(to bottom,#000 82%,transparent 100%)
+}
+body[data-page="home"] .story-intro{
+  background:none;min-height:290px;padding:34px 12px
+}
+body[data-page="home"] .story-form{background:rgba(250,252,247,.94)}
+/* Paint the image directly on main so it remains visible behind all content. */
+body[data-page="home"] main{
+  background-color:#24352e;
+  background-image:linear-gradient(90deg,rgba(30,48,40,.94),rgba(30,48,40,.67) 32%,rgba(30,48,40,.12) 70%),var(--justice-image);
+  background-size:100% calc(100vh - 68px),auto calc(100vh - 68px);
+  background-position:center 68px,right 68px;
+  background-repeat:no-repeat
+}
+body[data-page="home"] main::before{content:none}
+@media(max-width:650px){
+  body[data-page="home"] main{background-size:100% calc(100vh - 43px),auto calc(100vh - 43px);background-position:center 43px,65% 43px}
+}
+@media(max-width:760px){
+  body[data-page="home"] main::before{background-position:center,65% center}
+  body[data-page="home"] .story-intro{min-height:210px;padding:20px 5px}
+}
+@media(max-width:650px){
+  body[data-page="home"] main::before{top:43px;height:calc(100vh - 43px)}
+}
+
+#justiceBackdrop{display:none}body[data-page="home"] #justiceBackdrop{display:block}body[data-page="home"] main{background-image:none}body[data-page="home"] main>.top,body[data-page="home"] main>.content{position:relative;z-index:1}
+
+body[data-page="home"] #justiceBackdrop{
+  width:100%;height:100vh !important;background:#24352e
+}
+body[data-page="home"] #justiceBackdrop img{
+  width:100vw !important;max-width:100%;height:100vh !important;
+  object-fit:contain !important;object-position:center !important
+}
+body[data-page="home"] #justiceBackdrop{
+  height:auto !important;bottom:0;overflow:visible
+}
+body[data-page="home"] #justiceBackdrop img{
+  position:sticky;top:68px;height:calc(100vh - 68px) !important
+}
+@media(max-width:650px){
+  body[data-page="home"] #justiceBackdrop{top:43px !important}
+  body[data-page="home"] #justiceBackdrop img{top:43px;height:calc(100vh - 43px) !important}
+}
+/* Fill the complete dashboard, including content below the fold. */
+body[data-page="home"] #justiceBackdrop{
+  top:68px;bottom:0;height:auto !important;overflow:hidden
+}
+body[data-page="home"] #justiceBackdrop img{
+  position:absolute;inset:0;width:100% !important;max-width:none;
+  height:100% !important;object-fit:cover !important;object-position:center top !important
+}
+/* Join the workspace header and artwork into one continuous backdrop. */
+body[data-page="home"] #justiceBackdrop{top:0 !important}
+body[data-page="home"] main>.top{background:transparent;border-color:transparent}
+body[data-page="home"] .top .crumb,
+body[data-page="home"] .top .crumb b,
+body[data-page="home"] .top .crumb span{color:#fff1d5}
+body[data-page="home"] .top .secondary{background:rgba(35,45,36,.82);color:#fff1d5;border-color:#8c7850}

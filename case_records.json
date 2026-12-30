@@ -1,12 +1,158 @@
 [
   {
+    "name": "Association for Democratic Reforms v Union of India",
+    "citation": "2024 INSC 113",
+    "date": "2024-02-15",
+    "issues": [
+      "electoral bonds",
+      "corporate funding",
+      "right to information"
+    ],
+    "terms": [
+      "electoral bonds",
+      "political funding",
+      "corporate funding",
+      "right to information",
+      "elections"
+    ],
+    "summary": "The Supreme Court invalidated the Electoral Bond Scheme and related amendments concerning political funding disclosure.",
+    "limit": "The ruling concerns the specific scheme and statutory amendments.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2024"
+  },
+  {
+    "name": "Gaurav Kumar v Union of India",
+    "citation": "2024 INSC 558",
+    "date": "2024-07-30",
+    "issues": [
+      "advocate enrolment",
+      "equality",
+      "legal profession"
+    ],
+    "terms": [
+      "advocate",
+      "enrolment",
+      "enrollment",
+      "lawyer",
+      "bar council",
+      "fees"
+    ],
+    "summary": "The Court held that State Bar Councils cannot require enrolment fees beyond the amounts prescribed by the Advocates Act.",
+    "limit": "The decision addresses statutory enrolment fees and the constitutional challenges before the Court.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2024"
+  },
+  {
+    "name": "Mineral Area Development Authority v Steel Authority of India",
+    "citation": "2024 INSC 554",
+    "date": "2024-07-25",
+    "issues": [
+      "mineral rights",
+      "taxation",
+      "state powers"
+    ],
+    "terms": [
+      "mineral rights",
+      "royalty",
+      "mining",
+      "taxation",
+      "state tax"
+    ],
+    "summary": "The nine-judge bench held that mineral royalty is not a tax and considered the States' power to tax mineral rights.",
+    "limit": "A subsequent decision addressed the temporal application of this ruling.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2024"
+  },
+  {
+    "name": "K. S. Puttaswamy v Union of India",
+    "court": "Supreme Court of India",
+    "citation": "2017 INSC 801",
+    "date": "2017-08-24",
+    "jurisdiction": "India",
+    "issues": [
+      "privacy",
+      "constitutional rights",
+      "personal data"
+    ],
+    "terms": [
+      "privacy",
+      "personal data",
+      "data protection",
+      "fundamental rights",
+      "aadhaar"
+    ],
+    "summary": "The nine-judge bench recognized privacy as a fundamental right. The judgment addresses constitutional limits on state interference.",
+    "limit": "This constitutional ruling does not by itself determine every private data dispute.",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2017"
+  },
+  {
+    "name": "Vijaya Bank v Prashant B Narnaware",
+    "court": "Supreme Court of India",
+    "citation": "2025 INSC 691",
+    "date": "2025-05-14",
+    "jurisdiction": "India",
+    "issues": [
+      "employment",
+      "minimum service period",
+      "restraint of trade"
+    ],
+    "terms": [
+      "employment",
+      "employee",
+      "resignation",
+      "service bond",
+      "minimum service",
+      "contract",
+      "restraint of trade"
+    ],
+    "summary": "The Court upheld the minimum-service clause on the facts of this employment dispute, considering its purpose and reasonableness.",
+    "limit": "The result depended on the clause and circumstances. Other employment restrictions need separate review.",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2025"
+  },
+  {
+    "name": "Gayatri Balasamy v ISG Novasoft Technologies",
+    "court": "Supreme Court of India",
+    "citation": "2025 INSC 605",
+    "date": "2025-04-30",
+    "jurisdiction": "India",
+    "issues": [
+      "arbitration",
+      "arbitral award",
+      "dispute resolution"
+    ],
+    "terms": [
+      "arbitration",
+      "arbitral award",
+      "award",
+      "dispute resolution",
+      "section 34"
+    ],
+    "summary": "The Constitution Bench considered the scope of courts' power to modify arbitral awards under the Arbitration and Conciliation Act.",
+    "limit": "The powers discussed are limited and depend on the type of modification and procedural context.",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2025"
+  },
+  {
     "name": "Peter Waddell HoldCo v Bluebell Cars Holding",
     "court": "High Court of Justice, England and Wales",
     "citation": "Approved judgment, 29 July 2026",
     "date": "2026-07-29",
     "jurisdiction": "UK",
-    "issues": ["wrongful dismissal", "notice", "employment contract"],
-    "terms": ["wrongful dismissal", "dismissed", "dismissal", "notice", "employment contract", "termination"],
+    "issues": [
+      "wrongful dismissal",
+      "notice",
+      "employment contract"
+    ],
+    "terms": [
+      "wrongful dismissal",
+      "dismissed",
+      "dismissal",
+      "notice",
+      "employment contract",
+      "termination"
+    ],
     "summary": "The judgment discusses wrongful dismissal, contractual notice and whether conduct amounted to a repudiatory breach of an employment agreement.",
     "limit": "The dispute involved specific service agreement and handbook terms. Wrongful and unfair dismissal are distinct questions.",
     "url": "https://www.judiciary.uk/wp-content/uploads/2026/07/2026-07-29_Peter-Wadell-Holdco-v-Bluebell-Cars-Holding-Approved-Judgment.pdf"
@@ -17,8 +163,24 @@
     "citation": "[2021] UKSC 5",
     "date": "2021-02-19",
     "jurisdiction": "UK",
-    "issues": ["worker status", "gig work", "minimum wage", "working time"],
-    "terms": ["uber", "driver", "drivers", "gig", "worker", "workers", "minimum wage", "working time", "holiday pay", "employment status"],
+    "issues": [
+      "worker status",
+      "gig work",
+      "minimum wage",
+      "working time"
+    ],
+    "terms": [
+      "uber",
+      "driver",
+      "drivers",
+      "gig",
+      "worker",
+      "workers",
+      "minimum wage",
+      "working time",
+      "holiday pay",
+      "employment status"
+    ],
     "summary": "The court upheld the finding that the drivers were workers for the relevant legislation, considering how the relationship operated in practice.",
     "limit": "This concerns UK worker status and the particular Uber arrangements. Other working relationships may differ.",
     "url": "https://supremecourt.uk/cases/uksc-2019-0029"
@@ -29,8 +191,22 @@
     "citation": "[2018] UKSC 29",
     "date": "2018-06-13",
     "jurisdiction": "UK",
-    "issues": ["worker status", "personal service", "self-employment"],
-    "terms": ["self employed", "self-employed", "worker", "workers", "substitute", "substitution", "plumber", "personal service", "employment status"],
+    "issues": [
+      "worker status",
+      "personal service",
+      "self-employment"
+    ],
+    "terms": [
+      "self employed",
+      "self-employed",
+      "worker",
+      "workers",
+      "substitute",
+      "substitution",
+      "plumber",
+      "personal service",
+      "employment status"
+    ],
     "summary": "The court upheld the finding that Mr Smith was a worker for the relevant statutory definition, including the importance of personal service.",
     "limit": "The decision depends on the contractual terms and actual relationship. It does not classify every contractor as a worker.",
     "url": "https://www.supremecourt.uk/cases/uksc-2017-0053"
@@ -41,8 +217,22 @@
     "citation": "[2021] UKSC 29",
     "date": "2021-07-16",
     "jurisdiction": "UK",
-    "issues": ["contract delay", "liquidated damages", "liability limits", "termination"],
-    "terms": ["liquidated damages", "delay", "delayed", "late delivery", "liability cap", "liability", "termination", "software contract"],
+    "issues": [
+      "contract delay",
+      "liquidated damages",
+      "liability limits",
+      "termination"
+    ],
+    "terms": [
+      "liquidated damages",
+      "delay",
+      "delayed",
+      "late delivery",
+      "liability cap",
+      "liability",
+      "termination",
+      "software contract"
+    ],
     "summary": "The court considered how delay damages and liability limits operated under a software contract after termination.",
     "limit": "The outcome turned on the wording of that contract. Different clauses can produce a different result.",
     "url": "https://www.supremecourt.uk/cases/uksc-2019-0074"
@@ -53,8 +243,21 @@
     "citation": "[2024] UKSC 28",
     "date": "2024-09-12",
     "jurisdiction": "UK",
-    "issues": ["employment contracts", "termination", "pay"],
-    "terms": ["retained pay", "pay", "salary", "employment contract", "termination", "dismissal", "dismissed", "redundancy"],
+    "issues": [
+      "employment contracts",
+      "termination",
+      "pay"
+    ],
+    "terms": [
+      "retained pay",
+      "pay",
+      "salary",
+      "employment contract",
+      "termination",
+      "dismissal",
+      "dismissed",
+      "redundancy"
+    ],
     "summary": "The court considered whether Tesco could dismiss employees to remove a contractual entitlement to retained pay and upheld an injunction in the circumstances.",
     "limit": "The case involved a specific retained-pay promise and collective agreement. It does not establish a general rule against dismissal.",
     "url": "https://supremecourt.uk/cases/judgments/uksc-2022-0133"
@@ -65,8 +268,20 @@
     "citation": "C-311/18",
     "date": "2020-07-16",
     "jurisdiction": "EU",
-    "issues": ["personal data", "international transfers", "privacy"],
-    "terms": ["gdpr", "personal data", "privacy", "data transfer", "international transfer", "standard contractual clauses", "data protection"],
+    "issues": [
+      "personal data",
+      "international transfers",
+      "privacy"
+    ],
+    "terms": [
+      "gdpr",
+      "personal data",
+      "privacy",
+      "data transfer",
+      "international transfer",
+      "standard contractual clauses",
+      "data protection"
+    ],
     "summary": "The court invalidated the EU–US Privacy Shield decision and addressed safeguards for transfers using standard contractual clauses.",
     "limit": "This concerns EU data transfers. Later developments and the destination of the transfer must also be checked.",
     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62018CJ0311"
@@ -77,8 +292,18 @@
     "citation": "573 U.S. 208 (2014)",
     "date": "2014-06-19",
     "jurisdiction": "US",
-    "issues": ["patent eligibility", "software patents"],
-    "terms": ["patent", "patents", "patent eligibility", "software patent", "abstract idea", "invention"],
+    "issues": [
+      "patent eligibility",
+      "software patents"
+    ],
+    "terms": [
+      "patent",
+      "patents",
+      "patent eligibility",
+      "software patent",
+      "abstract idea",
+      "invention"
+    ],
     "summary": "The court held the patent claims at issue ineligible under section 101 because they concerned an abstract idea implemented on a computer.",
     "limit": "This is US patent law and the particular claims mattered. It does not mean all software is unpatentable.",
     "url": "https://www.supremecourt.gov/opinions/boundvolumes/573BV.pdf"
