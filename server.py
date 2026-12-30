@@ -91,6 +91,7 @@ COURT_PORTALS={
     "India":("Supreme Court and High Court reports","https://scr.sci.gov.in/scrsearch/")
 }
 STORY_ISSUES={
+    "Inheritance, wills and property":["inheritance","will","ancestral","self-acquired","succession","probate","legal heir","legal heirs","heir","heirs","partition","deceased","expired","equal share","property share","property dispute"],
     "Consumer disputes":["consumer","refund","defective product","defective goods","faulty product"],
     "Arbitration":["arbitration","arbitral","arbitrator","arbitral award"],
     "Cash payments": ["cash","paid in cash","cash in hand"],
@@ -103,6 +104,7 @@ STORY_ISSUES={
     "Worker classification": ["self employed","self-employed","contractor","worker","gig","employment status"]
 }
 NEXT_STEPS={
+    "Inheritance, wills and property":["Collect the death certificate, the signed Will (if any), and property title deeds showing whether the property is self-acquired or ancestral.","Confirm the applicable personal law (e.g., Hindu Succession Act, Indian Succession Act, or Muslim/Christian/Parsi succession rules in India) and identify all Class I/legal heirs.","Consult a property/succession lawyer to verify the Will's validity, check whether probate or partition applies, and consider mediation before litigation."],
     "Consumer disputes":["Keep receipts, messages and evidence of the problem.","Write down what remedy you requested and the seller's response.","Check the appropriate consumer forum and filing deadlines with an adviser."],
     "Arbitration":["Locate the arbitration clause and any notice requirements.","Collect the agreement, correspondence and relevant dates.","Ask an adviser to check the seat, procedure and deadlines."],
     "Cash payments":["Keep a dated record of each cash payment, hours worked and any shortfall.","Ask for a written breakdown of pay and deductions. If you are a worker or employee, check your payslip rights.","Cash payment alone does not determine employment status. Ask Acas for guidance if your status or pay is unclear."],
@@ -159,18 +161,38 @@ def match_story(story, jurisdiction, use_model=False, history=None, language="En
         refs = [dict(title=m["name"], court=m["court"], citation=m["citation"], summary=m["summary"]) for m in matches[:3]]
         prompt = (
             "You are Lexora, a helpful, clear, accurate assistant. "
-            "Users may ask about LEGAL issues (contracts, workplace, consumer, tenancy, criminal, tax, privacy, etc.) "
-            "OR ANY OTHER NON-LEGAL problem (everyday issues, tech/troubleshooting, finance, writing, career, health info, planning, math, coding, general questions). "
-            "Always give a direct, practical, well-structured solution tailored to the user's actual problem — do NOT restrict yourself only to legal topics or reject non-legal questions. "
-            "If the problem is legal: give clear practical steps, note jurisdiction limits and uncertainty, do not claim to be a lawyer, and only cite specific cases/statutes from the supplied references (do not invent case citations). "
-            "If key facts are missing, still give useful initial guidance first and ask at most 1-2 short follow-up questions at the end. "
+            "Users may ask about LEGAL issues (contracts, inheritance/wills, property, workplace, consumer, tenancy, criminal, tax, privacy, etc.) "
+            "OR ANY OTHER NON-LEGAL problem (everyday issues, tech/troubleshooting, finance, writing, career, planning, math, coding, general questions). "
+            "Always give a direct, practical, well-structured solution tailored to the user's actual problem — do NOT reject non-legal questions. "
+            "If the problem is legal: give clear practical steps, note jurisdiction limits and uncertainty, do not claim to be a lawyer, and only cite specific cases/statutes from the supplied references (never invent case citations). "
             "Respond in " + language + ".\n"
+            "Return ONLY valid JSON (no markdown fences) with these exact keys:\n"
+            '{"reply": "clear helpful answer in plain markdown", "issues": ["short issue label 1", ...], "steps": ["actionable next step 1", ...]}\n'
+            "Keep 'issues' to 0-4 short labels (empty array for simple greetings/non-problems) and 'steps' to 0-5 concrete actionable steps.\n"
             "Location/Jurisdiction: " + jur_label + "\n"
             "Related local case matches (cite only if relevant): " + json.dumps(refs) + "\n"
             "Conversation so far:\n" + ("\n".join(prior) if prior else "(none)") + "\n"
             "Latest message: " + story[-6000:]
         )
-        result["reply"] = gemini(prompt)
+        raw_reply = gemini(prompt)
+        cleaned = re.sub(r"^\s*\x60{3}(?:json)?\s*|\s*\x60{3}\s*$", "", raw_reply.strip())
+        parsed = None
+        try:
+            obj = json.loads(cleaned)
+            if isinstance(obj, dict) and isinstance(obj.get("reply"), str):
+                parsed = obj
+        except (ValueError, TypeError):
+            parsed = None
+        if parsed:
+            result["reply"] = parsed["reply"].strip()
+            ai_issues = [str(x).strip() for x in (parsed.get("issues") or []) if str(x).strip()][:5]
+            ai_steps = [str(x).strip() for x in (parsed.get("steps") or []) if str(x).strip()][:6]
+            if ai_issues:
+                result["issues"] = ai_issues
+            if ai_steps:
+                result["steps"] = [{"issue": "Tailored next steps", "actions": ai_steps}]
+        else:
+            result["reply"] = raw_reply
         result["mode"] = "Gemini"
     return result
 
