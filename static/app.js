@@ -286,9 +286,9 @@ function storyPage(){
      if((storyText+' '+message).length>20000)throw Error('Start a new chat to continue.');
      const priorHistory=storyMessages.slice(-8);
      if(message){storyText=(storyText+' '+message).trim();storyMessages.push({user:true,text:message});storyDraft='';$('storyInput').value=''}
-     // Keep local references only when not waiting for Gemini.
-     if(!(model&&config.modelAvailable)){
-       storyResult=storyText.length>=15?localStoryMatch(matchingStory(storyText),storyJur):null;
+     // Show instant local matches immediately while Gemini replies.
+     if(storyText.length>=15){
+       storyResult=localStoryMatch(matchingStory(storyText),storyJur);
        paint();
      }
      paintThread();

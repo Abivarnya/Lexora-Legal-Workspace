@@ -28,7 +28,7 @@ def _load_env_file():
 
 _load_env_file()
 
-DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
 SAMPLE = """SERVICE AGREEMENT
 1. Parties. This agreement is between Northstar Studio and Meridian Retail.
 2. Services. Northstar Studio will deliver a brand identity package within 30 days of the effective date.
@@ -170,6 +170,7 @@ def match_story(story, jurisdiction, use_model=False, history=None, language="En
             "Always give a direct, practical, well-structured solution tailored to the user's actual problem — do NOT reject non-legal questions. "
             "If the problem is legal: give clear practical steps, note jurisdiction limits and uncertainty, do not claim to be a lawyer, and only cite specific cases/statutes from the supplied references (never invent case citations). "
             "Respond in " + language + ".\n"
+            "Be concise and direct (around 120-180 words for 'reply') so responses stay fast and scannable.\n"
             "Return ONLY valid JSON (no markdown fences) with these exact keys:\n"
             '{"reply": "clear helpful answer in plain markdown", "issues": ["short issue label 1", ...], "steps": ["actionable next step 1", ...]}\n'
             "Keep 'issues' to 0-4 short labels (empty array for simple greetings/non-problems) and 'steps' to 0-5 concrete actionable steps.\n"
@@ -383,9 +384,7 @@ def gemini(prompt, inline=None, *, api_key=None, model=None, thinking_level=None
     key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise ValueError("Set GEMINI_API_KEY in .env or the server environment to use Gemini.")
-    model = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
-    if thinking_level is None:
-        thinking_level = "minimal" if ("flash-lite" in model or "3.6-flash" in model) else "low"
+    primary = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
     try:
         from google import genai
     except ImportError:
@@ -409,29 +408,47 @@ def gemini(prompt, inline=None, *, api_key=None, model=None, thinking_level=None
     with _gemini_lock:
         client = _gemini_clients.get(key)
         if client is None:
-            client = genai.Client(api_key=key)
+            client = genai.Client(
+                api_key=key,
+                http_options={"timeout": 12_000, "retry_options": {"attempts": 1}},
+            )
             _gemini_clients[key] = client
-    try:
-        kwargs = {"model": model, "input": content, "store": False}
-        if thinking_level:
-            kwargs["generation_config"] = {"thinking_level": thinking_level}
-        interaction = client.interactions.create(**kwargs)
-    except Exception as exc:
-        code = getattr(exc, "status_code", None) or getattr(exc, "code", None)
-        hints = {
-            400: "Check the API key and request.",
-            401: "Check the API key.",
-            403: "Check the key's access to this model.",
-            404: "Choose an available model.",
-            429: "The quota or rate limit was reached. Try again later.",
-        }
-        if code in hints:
-            raise ValueError(f"Gemini returned HTTP {code}. " + hints[code])
-        raise ValueError("Gemini could not be reached or returned an error.")
-    answer = (getattr(interaction, "output_text", None) or "").strip()
-    if not answer:
-        raise ValueError("Gemini returned no text. Try a different model or request.")
-    return answer
+    candidates = []
+    for candidate in (primary, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-helium"):
+        if candidate and candidate not in candidates:
+            candidates.append(candidate)
+    if model:
+        candidates = [model]
+    hints = {
+        400: "Check the API key and request.",
+        401: "Check the API key.",
+        403: "Check the key's access to this model.",
+        404: "Choose an available model.",
+        429: "The quota or rate limit was reached. Try again later.",
+        503: "The model is temporarily busy. Try again.",
+    }
+    last_code = None
+    for candidate in candidates:
+        level = thinking_level or ("minimal" if ("flash-lite" in candidate or "3.6-flash" in candidate) else "low")
+        try:
+            interaction = client.interactions.create(
+                model=candidate,
+                input=content,
+                store=False,
+                generation_config={"thinking_level": level},
+            )
+            answer = (getattr(interaction, "output_text", None) or "").strip()
+            if answer:
+                return answer
+        except Exception as exc:
+            code = getattr(exc, "status_code", None) or getattr(exc, "code", None)
+            last_code = code
+            if code in (400, 401, 403):
+                raise ValueError(f"Gemini returned HTTP {code}. " + hints[code])
+            continue
+    if last_code in hints:
+        raise ValueError(f"Gemini returned HTTP {last_code}. " + hints[last_code])
+    raise ValueError("Gemini could not be reached or returned an error.")
 
 def chat(question, jurisdiction, context, use_model, language="English", depth="Auto", history=None):
     if depth not in ("Auto","Short","Medium","Detailed"): depth="Auto"

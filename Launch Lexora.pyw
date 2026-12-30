@@ -44,7 +44,7 @@ def main():
     key_entry = ttk.Entry(frame, textvariable=key, show='*', width=48)
     key_entry.pack(anchor='w', pady=5)
     ttk.Label(frame, text='Model').pack(anchor='w')
-    model_name = tk.StringVar(value=os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite'))
+    model_name = tk.StringVar(value=os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-lite'))
     ttk.Entry(frame, textvariable=model_name, width=48).pack(anchor='w', pady=5)
     status = tk.StringVar(value='Gemini is configured.' if os.environ.get('GEMINI_API_KEY') else 'Gemini is not connected.')
     def connect():
