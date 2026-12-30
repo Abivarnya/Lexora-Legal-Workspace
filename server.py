@@ -39,6 +39,10 @@ SAMPLE = """SERVICE AGREEMENT
 7. Intellectual property. All deliverables transfer to the client upon full payment.
 8. Governing law. This agreement is governed by the laws of England and Wales."""
 SOURCES = [
+    {"title":"Hindu Succession Act, 1956","scope":"India","type":"Statute","tags":"inheritance succession will ancestral coparcenary daughter son equal share partition property",
+     "url":"https://www.indiacode.nic.in/","summary":"Governs intestate succession and coparcenary rights (including amended Section 6 granting daughters equal rights in joint-family property) for Hindus, Buddhists, Jains and Sikhs."},
+    {"title":"Indian Succession Act, 1925","scope":"India","type":"Statute","tags":"will testamentary succession probate letters of administration inheritance executor attestation",
+     "url":"https://www.indiacode.nic.in/","summary":"Consolidates Indian law on Wills, execution, attestation, probate, letters of administration, and succession certificates."},
     {"title":"Bharatiya Nyaya Sanhita, 2023","scope":"India","type":"Statute","tags":"BNS criminal offences भारतीय न्याय संहिता",
      "url":"https://www.indiacode.nic.in/indiacode/handle/123456789/20062","summary":"India's criminal offences code. Check commencement and transitional provisions for the relevant date."},
     {"title":"Bharatiya Nagarik Suraksha Sanhita, 2023","scope":"India","type":"Statute","tags":"BNSS criminal procedure भारतीय नागरिक सुरक्षा संहिता",
@@ -191,6 +195,20 @@ def match_story(story, jurisdiction, use_model=False, history=None, language="En
                 result["issues"] = ai_issues
             if ai_steps:
                 result["steps"] = [{"issue": "Tailored next steps", "actions": ai_steps}]
+            if jurisdiction and ai_issues:
+                expanded = story + " " + " ".join(ai_issues)
+                seen = {m["name"] for m in matches}
+                for record in CASE_RECORDS:
+                    if record["jurisdiction"] != jurisdiction or record["name"] in seen:
+                        continue
+                    hits = [term for term in record["terms"] if has_phrase(expanded, term)]
+                    if not hits:
+                        continue
+                    strength = "Closer topic match" if len(hits) >= 2 else "Possible topic match"
+                    matches.append(dict(record, matchedTerms=hits, relatedIssues=ai_issues, matchLabel=strength))
+                    seen.add(record["name"])
+                matches.sort(key=lambda r: (-len(r["matchedTerms"]), r["name"]))
+                result["matches"] = matches[:5]
         else:
             result["reply"] = raw_reply
         result["mode"] = "Gemini"

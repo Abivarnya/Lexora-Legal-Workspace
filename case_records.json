@@ -1,5 +1,149 @@
 [
   {
+    "name": "Vineeta Sharma v Rakesh Sharma",
+    "citation": "2020 INSC 487",
+    "date": "2020-08-11",
+    "issues": [
+      "inheritance",
+      "daughter equal share",
+      "ancestral property",
+      "coparcenary rights"
+    ],
+    "terms": [
+      "will",
+      "inheritance",
+      "ancestral",
+      "coparcenary",
+      "daughter",
+      "daughters",
+      "son",
+      "equal share",
+      "property",
+      "succession",
+      "partition",
+      "hindu succession",
+      "father",
+      "uncle",
+      "family property",
+      "share"
+    ],
+    "summary": "The three-judge bench held that daughters have equal coparcenary rights by birth in Hindu joint-family (ancestral) property under amended Section 6 of the Hindu Succession Act, 1956, regardless of whether the father was alive on the amendment date.",
+    "limit": "Applies to Mitakshara coparcenary (ancestral) property under the Hindu Succession Act. Self-acquired property can still be disposed of by a valid Will.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2020"
+  },
+  {
+    "name": "Murthy v C. Saradambal",
+    "citation": "2021 INSC 862",
+    "date": "2021-12-10",
+    "issues": [
+      "validity of will",
+      "suspicious circumstances",
+      "testamentary succession"
+    ],
+    "terms": [
+      "will",
+      "testamentary",
+      "succession",
+      "inheritance",
+      "probate",
+      "expired",
+      "deceased",
+      "property",
+      "heir",
+      "heirs",
+      "contest",
+      "suspicious"
+    ],
+    "summary": "The Supreme Court restated the principles for proving a Will and held that the propounder must dispel any suspicious circumstances surrounding its execution to the satisfaction of the court.",
+    "limit": "Outcome turns on the evidence of execution, attestation, and testator's sound disposing mind in each specific dispute.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2021"
+  },
+  {
+    "name": "H. Venkatachala Iyengar v B.N. Thimmajamma",
+    "citation": "AIR 1959 SC 443",
+    "date": "1958-11-13",
+    "issues": [
+      "proof of will",
+      "attestation",
+      "suspicious circumstances"
+    ],
+    "terms": [
+      "will",
+      "inheritance",
+      "succession",
+      "probate",
+      "attestation",
+      "property",
+      "equal share",
+      "daughters",
+      "son",
+      "testator",
+      "expired"
+    ],
+    "summary": "The foundational Supreme Court ruling on proving a Will under Section 63 of the Indian Succession Act and Section 68 of the Evidence Act, requiring proof of valid execution, attestation, and freedom from suspicious circumstances.",
+    "limit": "Sets the evidentiary standard; whether a particular Will is valid depends on witnesses, execution records, and surrounding facts.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://scr.sci.gov.in/scrsearch/"
+  },
+  {
+    "name": "Experion Developers Pvt. Ltd. v Sushma Ashok Shiroor",
+    "citation": "2022 INSC 404",
+    "date": "2022-04-07",
+    "issues": [
+      "consumer dispute",
+      "delayed delivery",
+      "refund",
+      "real estate"
+    ],
+    "terms": [
+      "consumer",
+      "refund",
+      "builder",
+      "flat",
+      "apartment",
+      "delay",
+      "delayed",
+      "defective",
+      "compensation",
+      "rera"
+    ],
+    "summary": "The three-judge bench held that remedies under the Consumer Protection Act and RERA are concurrent, and upheld refund with interest as appropriate compensation for delayed possession.",
+    "limit": "Concerns homebuyer/consumer claims and specific delay facts. Check limitation periods and the chosen forum.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2022"
+  },
+  {
+    "name": "Arnesh Kumar v State of Bihar",
+    "citation": "2014 INSC 463",
+    "date": "2014-07-02",
+    "issues": [
+      "arrest safeguards",
+      "bail",
+      "criminal procedure"
+    ],
+    "terms": [
+      "arrest",
+      "bail",
+      "police",
+      "fir",
+      "criminal",
+      "498a",
+      "notice",
+      "detention"
+    ],
+    "summary": "The Supreme Court issued mandatory directions requiring police to verify necessity before arresting for offences punishable with up to seven years' imprisonment and to issue notice of appearance first.",
+    "limit": "Applies to offences punishable up to seven years; check corresponding transitional provisions under the BNSS, 2023.",
+    "court": "Supreme Court of India",
+    "jurisdiction": "India",
+    "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2014"
+  },
+  {
     "name": "Association for Democratic Reforms v Union of India",
     "citation": "2024 INSC 113",
     "date": "2024-02-15",
