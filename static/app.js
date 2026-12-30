@@ -106,10 +106,10 @@ document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>go(n.dataset.page));
 function render(){document.body.dataset.page=page;({home:storyPage,review:reviewPage,chat:chatPage,draft:draftPage,compare:comparePage,library:libraryPage,laws:lawsPage,judgments:judgmentsPage,voice:voicePage,login:loginPage}[page])();translateUI()}
 $('openLogin').onclick=()=>go('login');
 function loginPage(){
- $('content').innerHTML='<section class="panel login-card"><div class="login-mark">L</div><div class="eyebrow">LEXORA WORKSPACE</div><h1>Welcome back.</h1><p>Sign-in screen preview for your legal workspace.</p>'+
- '<button class="secondary login-google" id="googlePreview"><span class="google-letter" aria-hidden="true">G</span> Continue with Google</button>'+
- '<div id="loginNotice" class="notice hidden" role="status">Google sign-in is a visual preview. No account has been connected.</div>'+
- '<div class="login-divider"></div><button class="primary wide" id="demoWorkspace">Continue to demo workspace</button><p class="muted">Demo access is available without signing in.</p></section>';
+  $('content').innerHTML='<section class="panel login-card"><div class="login-mark">L</div><div class="eyebrow">LEXORA WORKSPACE</div><h1>Welcome back.</h1><p>Explore your legal workspace.</p>'+
+  '<button class="secondary login-google" id="googlePreview"><span class="google-letter" aria-hidden="true">G</span> Google sign-in preview</button>'+
+  '<div id="loginNotice" class="notice hidden" role="status"><strong>Sign-in is unavailable in this demo.</strong><br>No Google account was connected. You can continue to the workspace below.</div>'+
+  '<div class="login-divider"></div><button class="primary wide" id="demoWorkspace">Continue to demo workspace</button><p class="muted">Demo access is available without signing in.</p></section>';
  $('googlePreview').onclick=()=>$('loginNotice').classList.remove('hidden');
  $('demoWorkspace').onclick=()=>go('home');
 }
