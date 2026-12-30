@@ -19,7 +19,7 @@ const icon=n=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+(paths
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const names={home:'Tell your story',review:'Contract check',chat:'Ask a question',draft:'Create a document',compare:'Compare versions',library:'Legal library',laws:'Laws & bare acts',judgments:'Judgments',voice:'Voice tools',login:'Sign in'};
+const names={home:'Tell your story',review:'Contract check',chat:'Ask a question',draft:'Create a document',compare:'Compare versions',library:'Legal library',laws:'Laws & bare acts',judgments:'Judgments',voice:'Voice tools'};
 const languages={en:['English','English'],hi:['हिन्दी','Hindi'],te:['తెలుగు','Telugu'],ta:['தமிழ்','Tamil'],ar:['العربية','Arabic']};
 const phrases={
  'Tell your story':['अपनी कहानी बताएँ','మీ కథ చెప్పండి','உங்கள் கதையைச் சொல்லுங்கள்','احكِ قصتك'],
@@ -103,16 +103,7 @@ function modelOption(){return '<label class="check"><input id="modelOpt" type="c
 function bindModel(){if($('modelOpt'))$('modelOpt').onchange=e=>{model=e.target.checked}}
 function go(p){if('speechSynthesis' in window)window.speechSynthesis.cancel();storySpeechId='';page=p;$('crumb').textContent=names[p];document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));render()}
 document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>go(n.dataset.page));
-function render(){document.body.dataset.page=page;({home:storyPage,review:reviewPage,chat:chatPage,draft:draftPage,compare:comparePage,library:libraryPage,laws:lawsPage,judgments:judgmentsPage,voice:voicePage,login:loginPage}[page])();translateUI()}
-$('openLogin').onclick=()=>go('login');
-function loginPage(){
-  $('content').innerHTML='<section class="panel login-card"><div class="login-mark">L</div><div class="eyebrow">LEXORA WORKSPACE</div><h1>Welcome back.</h1><p>Explore your legal workspace.</p>'+
-  '<button class="secondary login-google" id="googlePreview"><span class="google-letter" aria-hidden="true">G</span> Google sign-in preview</button>'+
-  '<div id="loginNotice" class="notice hidden" role="status"><strong>Sign-in is unavailable in this demo.</strong><br>No Google account was connected. You can continue to the workspace below.</div>'+
-  '<div class="login-divider"></div><button class="primary wide" id="demoWorkspace">Continue to demo workspace</button><p class="muted">Demo access is available without signing in.</p></section>';
- $('googlePreview').onclick=()=>$('loginNotice').classList.remove('hidden');
- $('demoWorkspace').onclick=()=>go('home');
-}
+function render(){document.body.dataset.page=page;({home:storyPage,review:reviewPage,chat:chatPage,draft:draftPage,compare:comparePage,library:libraryPage,laws:lawsPage,judgments:judgmentsPage,voice:voicePage}[page])();translateUI()}
 function openUpload(){
  $('fileInput').value='';$('fileName').textContent='';$('paste').value='';
  $('fileModel').checked=false;$('uploadError').classList.add('hidden');
