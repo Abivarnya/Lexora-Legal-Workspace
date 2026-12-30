@@ -160,12 +160,13 @@ function storyLawReferences(story,jur){
 }
 function storyPage(){
  $('content').innerHTML='<section class="story-intro"><div class="hero-kicker"><span></span> LEXORA LEGAL GUIDE</div><h1>Tell us your <em>story.</em></h1><p>Describe what happened in your own words. We’ll help identify the issues and find published cases with related topics.</p></section>'+
-   '<section class="panel story-form"><div class="story-form-head"><div class="home-icon">'+icon('chat')+'</div><div><h2>Lexora guide</h2><p>Tell me what happened. We can work through it together.</p></div><button class="secondary" id="storyReset">New chat</button></div>'+
+ '<section class="panel story-form"><div class="story-form-head"><div class="home-icon">'+icon('chat')+'</div><div><h2>Lexora guide</h2><p>Ask about legal issues or any other problem. We can work through it together.</p></div><button class="secondary" id="storyReset">New chat</button></div>'+
    '<label class="check story-audio-toggle"><input type="checkbox" id="storyAutoRead" '+(storyAutoRead?'checked':'')+'> Read new replies aloud</label>'+
+ modelOption()+
  '<div id="storyThread" class="story-thread" role="log" aria-live="polite"></div>'+
- '<label for="storyJur">Location</label><select id="storyJur"><option value="">Where did this happen?</option>'+['UK','EU','US','UAE','India','Unsure'].map(j=>'<option value="'+j+'" '+(storyJur===j?'selected':'')+'>'+({UK:'United Kingdom',EU:'European Union',US:'United States',UAE:'United Arab Emirates',India:'India',Unsure:'I’m unsure'}[j])+'</option>').join('')+'</select>'+
+ '<label for="storyJur">Location <span class="muted">(optional — helpful for legal questions)</span></label><select id="storyJur"><option value="">Not specified / not legal</option>'+['UK','EU','US','UAE','India','Unsure'].map(j=>'<option value="'+j+'" '+(storyJur===j?'selected':'')+'>'+({UK:'United Kingdom',EU:'European Union',US:'United States',UAE:'United Arab Emirates',India:'India',Unsure:'I’m unsure'}[j])+'</option>').join('')+'</select>'+
  '<label for="storyInput">Message Lexora</label><textarea id="storyInput" rows="3" maxlength="20000" placeholder="Type your message here…">'+esc(storyDraft)+'</textarea>'+
- '<div class="story-actions"><button class="primary" id="storyRun">Send message →</button><button class="secondary" id="storySpeak">'+icon('mic')+' Speak your story</button><button class="secondary" id="storySample">Try an example</button></div><p class="muted">Avoid names and sensitive identifiers. This guided chat uses local topic matching.</p><div id="storyError" class="notice hidden" role="alert"></div></section>'+
+ '<div class="story-actions"><button class="primary" id="storyRun">Send message →</button><button class="secondary" id="storySpeak">'+icon('mic')+' Speak your story</button><button class="secondary" id="storySample">Try an example</button></div><p class="muted">Avoid names and sensitive identifiers. Uses '+(model?'Gemini AI':'local topic matching')+'.</p><div id="storyError" class="notice hidden" role="alert"></div></section>'+
  '<div id="storyResults"></div><div class="home-section-head"><div><div class="eyebrow">MORE TOOLS</div><h2>Explore the workspace</h2></div></div>'+
  '<div class="home-cards">'+[['file','Check a contract','Understand clauses and possible risks.','review'],['chat','Ask a question','Explore legal questions in plain language.','chat'],['pen','Create a document','Prepare a working draft.','draft']].map(([i,t,d,p])=>'<article class="panel home-card"><div class="home-icon">'+icon(i)+'</div><h2>'+t+'</h2><p>'+d+'</p><button class="card-action" data-tool="'+p+'">Open tool <span>→</span></button></article>').join('')+'</div>';
  const paintThread=()=>{
@@ -178,6 +179,7 @@ function storyPage(){
    translateUI();
  };
    $('storyAutoRead').onchange=e=>{storyAutoRead=e.target.checked;if(!storyAutoRead&&'speechSynthesis' in window)window.speechSynthesis.cancel()};
+   bindModel();
    $('storyInput').oninput=e=>{storyDraft=e.target.value};
  $('storySpeak').onclick=()=>{
    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -223,14 +225,34 @@ function storyPage(){
    translateUI();
  };
  $('storyRun').onclick=async()=>{
-   const b=$('storyRun');b.disabled=true;$('storyError').classList.add('hidden');
+   const b=$('storyRun');const prevLabel=b.textContent;b.disabled=true;$('storyError').classList.add('hidden');
    try{
      const message=storyDraft.trim();if(!message&&!(storyText&&storyJur))throw Error('Type a message first.');
      if((storyText+' '+message).length>20000)throw Error('Start a new chat to continue.');
+     const priorHistory=storyMessages.slice(-8);
      if(message){storyText=(storyText+' '+message).trim();storyMessages.push({user:true,text:message});storyDraft='';$('storyInput').value=''}
-     // Refresh guidance on every turn, including while the location is still unknown.
+     // Refresh local references immediately when enough context exists.
      storyResult=storyText.length>=15?localStoryMatch(matchingStory(storyText),storyJur):null;
      paint();paintThread();
+     if(model&&config.modelAvailable){
+       b.textContent='Thinking…';
+       try{
+         storyResult=await api('story',{
+           story:message||matchingStory(storyText),
+           jurisdiction:storyJur,
+           useModel:true,
+           history:priorHistory,
+           language:languages[uiLanguage]?.[1]||'English'
+         });
+         if(storyResult.reply){
+           storyMessages.push({text:storyResult.reply});
+           paintThread();paint();return;
+         }
+       }catch(e){
+         $('storyError').textContent='Gemini was unavailable ('+e.message+'). Showing local guidance instead.';
+         $('storyError').classList.remove('hidden');
+       }
+     }
      if(!storyJur){storyMessages.push({text:'Where did this happen? Please choose a location above so I can look for relevant cases.'});paintThread();return}
      if(storyText.length<15){storyMessages.push({text:'Could you tell me a little more about what happened?'});paintThread();return}
      try{storyResult=await api('story',{story:matchingStory(storyText),jurisdiction:storyJur})}
@@ -253,7 +275,7 @@ function storyPage(){
      }
      const issue=storyResult.issues.find(i=>storyQuestions[i]&&!storyMessages.some(m=>m.question===i));
      storyMessages.push({question:issue,text:storyResult.issues.length?'I found topics to explore, including '+storyResult.issues.slice(0,3).join(', ')+'. Suggested steps and related cases are below.'+(issue?'\n'+storyQuestions[issue]:''):'I need a little more detail. Was this about work, a payment, a contract or something else?'});paintThread();paint();
-   }catch(e){$('storyError').textContent=e.message;$('storyError').classList.remove('hidden')}finally{b.disabled=false}
+   }catch(e){$('storyError').textContent=e.message;$('storyError').classList.remove('hidden')}finally{b.disabled=false;b.textContent=prevLabel}
  };
  document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>go(b.dataset.tool));paintThread();paint();
 }
@@ -426,7 +448,7 @@ function chatPage(){
    return local||await api('chat',{question:q,language:$('responseLang').value,jurisdiction:$('chatJur').value,context:$('contextOpt').checked?docText:'',useModel:model,depth,history});
  };
  const addVersion=async(q,turn)=>{
-   const b=$('sendChat');b.disabled=true;$('chatError').classList.add('hidden');
+   const b=$('sendChat');const prev=b.innerHTML;b.disabled=true;b.textContent='Thinking…';$('chatError').classList.add('hidden');
    try{
      const r=await request(q,turn);
      const version={question:q,answer:r.answer,sources:r.sources||[],mode:r.mode};
@@ -434,7 +456,7 @@ function chatPage(){
      else chatTurns.push({versions:[version],index:0});
      $('question').value='';paintMessages();
    }catch(e){$('chatError').textContent=e.message;$('chatError').classList.remove('hidden')}
-   finally{b.disabled=false}
+   finally{b.disabled=false;b.innerHTML=prev}
  };
  $('sendChat').onclick=()=>{const q=$('question').value.trim();if(q)addVersion(q)};
  $('messages').onclick=async e=>{
@@ -588,5 +610,5 @@ function voicePage(){
  $('transcribe').onclick=async()=>{const f=$('audioFile').files[0];if(!f)return toast('Choose an audio file.');if(!model)return toast('Enable Gemini to send audio for transcription.');if(f.size>12*1024*1024)return toast('Maximum file size is 12 MB.');try{const r=await api('transcribe',{data:await fileData(f),mime:f.type||'audio/wav',useModel:true});$('transcript').value=r.text}catch(e){toast(e.message)}};
  $('voiceChat').onclick=()=>{const t=$('transcript').value;go('chat');$('question').value=t};
 }
-(async()=>{try{config=await api('config');$('fileModelLabel').classList.toggle('hidden',!config.modelAvailable);go('home')}catch(e){$('content').textContent='Unable to load workspace: '+e.message}})();
+(async()=>{try{config=await api('config');model=Boolean(config.modelAvailable);$('fileModelLabel').classList.toggle('hidden',!config.modelAvailable);go('home')}catch(e){$('content').textContent='Unable to load workspace: '+e.message}})();
 }
