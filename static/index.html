@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lexora | Legal workspace</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><div class="mark">L</div><div><strong>Lexora</strong><small>LEGAL WORKSPACE</small></div></div>
+ <div class="nav-label">START HERE</div>
+ <nav id="nav">
+  <button class="nav active" data-page="home"><span data-icon="home"></span>Tell your story</button>
+  <button class="nav" data-page="review"><span data-icon="file"></span>Check a contract</button>
+  <button class="nav" data-page="chat"><span data-icon="chat"></span>Ask a question</button>
+  <button class="nav" data-page="draft"><span data-icon="pen"></span>Create a document</button>
+  <button class="nav" data-page="compare"><span data-icon="file"></span>Compare versions</button>
+  <div class="nav-label more-label">MORE TOOLS</div>
+  <button class="nav" data-page="library"><span data-icon="book"></span>Legal library</button>
+  <button class="nav" data-page="voice"><span data-icon="mic"></span>Voice workspace</button>
+ </nav>
+ <div class="side-bottom"><div class="side-label">WORKSPACE STATUS</div><div class="status"><i></i><span id="statusText">Local workspace</span></div><p>Legal information for review by qualified counsel.</p></div>
+</aside>
+<main>
+ <header class="top"><div class="crumb">Lexora <span>/</span> <b id="crumb">Tell your story</b></div><div class="top-right"><button class="secondary" id="openLogin">Sign in</button><span class="avatar">L</span></div></header>
+ <div id="content" class="content"></div>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="uploadDialog"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div class="eyebrow">STEP 1 OF 2</div><h2>Add your contract</h2><p>Choose a file or paste the words from your contract. We’ll look for things worth checking.</p>
+<label for="fileInput">Choose a file</label><input id="fileInput" type="file" accept=".docx,.pdf,.txt,.md,.png,.jpg,.jpeg,.webp,.tiff"><div class="muted">Word DOCX, PDF, TXT or image · up to 12 MB</div><div id="fileName"></div>
+<label for="paste">Or paste text</label><textarea id="paste" rows="6" placeholder="Paste contract text here"></textarea>
+<label for="uploadJur">Where does this agreement apply? <span class="muted">Optional</span></label><input id="uploadJur" placeholder="For example, UAE or England and Wales"><p class="muted">Leave blank if you’re unsure.</p>
+<label class="check hidden" id="fileModelLabel"><input type="checkbox" id="fileModel"> Use Gemini to read this file · sends the file to Google</label>
+<div id="uploadError" class="notice hidden" role="alert"></div><div id="uploadProgress" class="muted hidden" role="status"></div><button class="primary wide" id="runReview">Check my contract</button></dialog>
+<dialog id="detailDialog"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="detailBody"></div></dialog>
+<script src="app.js"></script>
+</body></html>

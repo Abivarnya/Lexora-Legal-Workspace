@@ -1,0 +1,94 @@
+{
+  "model": "Multinomial Naive Bayes",
+  "task": "Seven-class clause topic classification",
+  "training_examples": 42,
+  "test_examples": 14,
+  "accuracy": 0.9285714285714286,
+  "results": [
+    {
+      "expected": "Liability",
+      "predicted": "Liability",
+      "confidence": 0.9043,
+      "correct": true
+    },
+    {
+      "expected": "Liability",
+      "predicted": "Intellectual property",
+      "confidence": 0.4549,
+      "correct": false
+    },
+    {
+      "expected": "Payment",
+      "predicted": "Payment",
+      "confidence": 0.6265,
+      "correct": true
+    },
+    {
+      "expected": "Payment",
+      "predicted": "Payment",
+      "confidence": 0.8498,
+      "correct": true
+    },
+    {
+      "expected": "Termination",
+      "predicted": "Termination",
+      "confidence": 0.5492,
+      "correct": true
+    },
+    {
+      "expected": "Termination",
+      "predicted": "Termination",
+      "confidence": 0.5993,
+      "correct": true
+    },
+    {
+      "expected": "Confidentiality",
+      "predicted": "Confidentiality",
+      "confidence": 0.9255,
+      "correct": true
+    },
+    {
+      "expected": "Confidentiality",
+      "predicted": "Confidentiality",
+      "confidence": 0.7809,
+      "correct": true
+    },
+    {
+      "expected": "Intellectual property",
+      "predicted": "Intellectual property",
+      "confidence": 0.8946,
+      "correct": true
+    },
+    {
+      "expected": "Intellectual property",
+      "predicted": "Intellectual property",
+      "confidence": 0.8482,
+      "correct": true
+    },
+    {
+      "expected": "Data protection",
+      "predicted": "Data protection",
+      "confidence": 0.9022,
+      "correct": true
+    },
+    {
+      "expected": "Data protection",
+      "predicted": "Data protection",
+      "confidence": 0.9087,
+      "correct": true
+    },
+    {
+      "expected": "Governing law",
+      "predicted": "Governing law",
+      "confidence": 0.853,
+      "correct": true
+    },
+    {
+      "expected": "Governing law",
+      "predicted": "Governing law",
+      "confidence": 0.8914,
+      "correct": true
+    }
+  ],
+  "limitations": "Small synthetic examples written for this demo. No independent legal validation; confidence is uncalibrated."
+}

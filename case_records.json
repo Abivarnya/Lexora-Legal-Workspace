@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Peter Waddell HoldCo v Bluebell Cars Holding",
+    "court": "High Court of Justice, England and Wales",
+    "citation": "Approved judgment, 29 July 2026",
+    "date": "2026-07-29",
+    "jurisdiction": "UK",
+    "issues": ["wrongful dismissal", "notice", "employment contract"],
+    "terms": ["wrongful dismissal", "dismissed", "dismissal", "notice", "employment contract", "termination"],
+    "summary": "The judgment discusses wrongful dismissal, contractual notice and whether conduct amounted to a repudiatory breach of an employment agreement.",
+    "limit": "The dispute involved specific service agreement and handbook terms. Wrongful and unfair dismissal are distinct questions.",
+    "url": "https://www.judiciary.uk/wp-content/uploads/2026/07/2026-07-29_Peter-Wadell-Holdco-v-Bluebell-Cars-Holding-Approved-Judgment.pdf"
+  },
+  {
+    "name": "Uber BV v Aslam",
+    "court": "UK Supreme Court",
+    "citation": "[2021] UKSC 5",
+    "date": "2021-02-19",
+    "jurisdiction": "UK",
+    "issues": ["worker status", "gig work", "minimum wage", "working time"],
+    "terms": ["uber", "driver", "drivers", "gig", "worker", "workers", "minimum wage", "working time", "holiday pay", "employment status"],
+    "summary": "The court upheld the finding that the drivers were workers for the relevant legislation, considering how the relationship operated in practice.",
+    "limit": "This concerns UK worker status and the particular Uber arrangements. Other working relationships may differ.",
+    "url": "https://supremecourt.uk/cases/uksc-2019-0029"
+  },
+  {
+    "name": "Pimlico Plumbers v Smith",
+    "court": "UK Supreme Court",
+    "citation": "[2018] UKSC 29",
+    "date": "2018-06-13",
+    "jurisdiction": "UK",
+    "issues": ["worker status", "personal service", "self-employment"],
+    "terms": ["self employed", "self-employed", "worker", "workers", "substitute", "substitution", "plumber", "personal service", "employment status"],
+    "summary": "The court upheld the finding that Mr Smith was a worker for the relevant statutory definition, including the importance of personal service.",
+    "limit": "The decision depends on the contractual terms and actual relationship. It does not classify every contractor as a worker.",
+    "url": "https://www.supremecourt.uk/cases/uksc-2017-0053"
+  },
+  {
+    "name": "Triple Point Technology v PTT",
+    "court": "UK Supreme Court",
+    "citation": "[2021] UKSC 29",
+    "date": "2021-07-16",
+    "jurisdiction": "UK",
+    "issues": ["contract delay", "liquidated damages", "liability limits", "termination"],
+    "terms": ["liquidated damages", "delay", "delayed", "late delivery", "liability cap", "liability", "termination", "software contract"],
+    "summary": "The court considered how delay damages and liability limits operated under a software contract after termination.",
+    "limit": "The outcome turned on the wording of that contract. Different clauses can produce a different result.",
+    "url": "https://www.supremecourt.uk/cases/uksc-2019-0074"
+  },
+  {
+    "name": "Tesco Stores v USDAW",
+    "court": "UK Supreme Court",
+    "citation": "[2024] UKSC 28",
+    "date": "2024-09-12",
+    "jurisdiction": "UK",
+    "issues": ["employment contracts", "termination", "pay"],
+    "terms": ["retained pay", "pay", "salary", "employment contract", "termination", "dismissal", "dismissed", "redundancy"],
+    "summary": "The court considered whether Tesco could dismiss employees to remove a contractual entitlement to retained pay and upheld an injunction in the circumstances.",
+    "limit": "The case involved a specific retained-pay promise and collective agreement. It does not establish a general rule against dismissal.",
+    "url": "https://supremecourt.uk/cases/judgments/uksc-2022-0133"
+  },
+  {
+    "name": "Data Protection Commissioner v Facebook Ireland and Schrems",
+    "court": "Court of Justice of the European Union",
+    "citation": "C-311/18",
+    "date": "2020-07-16",
+    "jurisdiction": "EU",
+    "issues": ["personal data", "international transfers", "privacy"],
+    "terms": ["gdpr", "personal data", "privacy", "data transfer", "international transfer", "standard contractual clauses", "data protection"],
+    "summary": "The court invalidated the EU–US Privacy Shield decision and addressed safeguards for transfers using standard contractual clauses.",
+    "limit": "This concerns EU data transfers. Later developments and the destination of the transfer must also be checked.",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62018CJ0311"
+  },
+  {
+    "name": "Alice Corporation v CLS Bank",
+    "court": "Supreme Court of the United States",
+    "citation": "573 U.S. 208 (2014)",
+    "date": "2014-06-19",
+    "jurisdiction": "US",
+    "issues": ["patent eligibility", "software patents"],
+    "terms": ["patent", "patents", "patent eligibility", "software patent", "abstract idea", "invention"],
+    "summary": "The court held the patent claims at issue ineligible under section 101 because they concerned an abstract idea implemented on a computer.",
+    "limit": "This is US patent law and the particular claims mattered. It does not mean all software is unpatentable.",
+    "url": "https://www.supremecourt.gov/opinions/boundvolumes/573BV.pdf"
+  }
+]
